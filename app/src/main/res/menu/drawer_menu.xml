@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/nav_home" android:icon="@drawable/ic_home" android:title="Dashboard" />
+        <item android:id="@+id/nav_github_build" android:icon="@drawable/ic_github" android:title="GitHub IDE &amp; Build" />
+        <item android:id="@+id/nav_projects" android:icon="@drawable/ic_folder" android:title="My Projects" />
+        <item android:id="@+id/nav_web_editor" android:icon="@drawable/ic_code" android:title="Web Code Editor" />
+        <item android:id="@+id/nav_secure_converter" android:icon="@drawable/ic_shield" android:title="Secure Converter" />
+        <item android:id="@+id/nav_settings" android:icon="@drawable/ic_settings" android:title="Settings &amp; Keys" />
+    </group>
+</menu>
