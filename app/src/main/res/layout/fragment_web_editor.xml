@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <EditText android:id="@+id/et_web_code" android:layout_width="match_parent" android:layout_height="150dp" android:background="#282A36" android:gravity="top|start" android:padding="10dp" android:textColor="#F8F8F2" android:textSize="12sp" android:typeface="monospace" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btn_web_run" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:backgroundTint="@color/wevlo_purple" android:text="▶ Live Preview" />
+    <WebView android:id="@+id/wv_preview" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="8dp" android:layout_weight="1" />
+</LinearLayout>
