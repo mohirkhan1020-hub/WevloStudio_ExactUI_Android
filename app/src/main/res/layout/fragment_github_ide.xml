@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121024"
+    android:orientation="vertical">
+
+    <!-- Top IDE Header Bar matching ide-editors.js -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="#191632"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="10dp">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tv_ide_repo_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="wevlo-android-app" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tv_ide_fw_sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="☕ Java • main" android:textColor="#C4B5FD" android:textSize="10sp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_ide_zip_deploy" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content" android:layout_height="36dp" android:text="↑ ZIP Deploy" android:textSize="11sp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_ide_new_repo" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginStart="4dp" android:text="+ Repo" android:textColor="#E2E8F0" android:textSize="11sp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_ide_play_build" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginStart="4dp" android:backgroundTint="#7C3AED" android:text="▶" android:textColor="#FFFFFF" android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- 4 IDE Sub-Tabs matching ide-editors.js: Files | Editor | Build | Output -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tab_aide_sections"
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        android:background="#17142E"
+        app:tabIndicatorColor="#8B5CF6"
+        app:tabSelectedTextColor="#C4B5FD"
+        app:tabTextColor="#94A3B8">
+        <com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Files" />
+        <com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Editor" />
+        <com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Build" />
+        <com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Output" />
+    </com.google.android.material.tabs.TabLayout>
+
+    <!-- SECTION 1: PROJECT EXPLORER -->
+    <LinearLayout android:id="@+id/sec_files" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:padding="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Project Explorer" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_tree_add_file" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content" android:layout_height="34dp" android:text="+ File" android:textSize="11sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_tree_sync" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginStart="6dp" android:text="↻ Sync" android:textColor="#E2E8F0" android:textSize="11sp" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_aide_files" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+    <!-- SECTION 2: DRACULA CODE EDITOR + VISUAL XML DESIGNER + SYMBOL BAR -->
+    <LinearLayout android:id="@+id/sec_editor" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="36dp" android:background="#191632" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="10dp">
+            <TextView android:id="@+id/tv_editor_file_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="MainActivity.java" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_visual_xml_ui" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="32dp" android:text="🎨 UI" android:textColor="#C4B5FD" android:textSize="11sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_editor_save_push" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="32dp" android:text="💾 Save" android:textColor="#10B981" android:textSize="11sp" />
+        </LinearLayout>
+
+        <com.wevlo.studio.ui.custom.LineNumberEditText
+            android:id="@+id/et_aide_code"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#282A36"
+            android:gravity="top|start"
+            android:inputType="textMultiLine|textNoSuggestions"
+            android:textColor="#F8F8F2"
+            android:textSize="12sp"
+            android:typeface="monospace" />
+
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="34dp" android:background="#1B1836" android:scrollbars="none">
+            <LinearLayout android:id="@+id/aide_symbol_bar" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- SECTION 3: BUILD & KEYSTORE HUB (Matches renderGithubBuildView in app.js) -->
+    <ScrollView android:id="@+id/sec_build" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:padding="14dp" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+            <!-- App Signing Keystore Card -->
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" app:cardBackgroundColor="#191632" app:cardCornerRadius="16dp" app:strokeColor="#4C1D95" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔐 App Signing Keystore (চাবি সংরক্ষণ ও ব্যাকআপ)" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Alias: wevlokey • Path: keystore/wevlo_release.jks • Auto-preserved on updates" android:textColor="#94A3B8" android:textSize="11sp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                        <com.google.android.material.button.MaterialButton android:id="@+id/btn_dl_keystore" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:backgroundTint="#7C3AED" android:text="⬇ Download .jks" android:textSize="11sp" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/btn_imp_keystore" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginStart="8dp" android:layout_weight="1" android:text="⬆ Import .jks" android:textColor="#FFFFFF" android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- App Identity & Version Config -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="📱 App Identity &amp; Version" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
+            <EditText android:id="@+id/et_cfg_appname" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:background="#191632" android:hint="App Name" android:padding="10dp" android:text="Wevlo App" android:textColor="#FFFFFF" android:textSize="12sp" />
+            <EditText android:id="@+id/et_cfg_pkg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:background="#191632" android:hint="Package Name (com.wevlo.app)" android:padding="10dp" android:text="com.wevlo.app" android:textColor="#FFFFFF" android:textSize="12sp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+                <EditText android:id="@+id/et_cfg_vername" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="#191632" android:hint="Version Name" android:padding="10dp" android:textColor="#FFFFFF" android:textSize="12sp" />
+                <EditText android:id="@+id/et_cfg_vercode" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:background="#191632" android:hint="Version Code" android:inputType="number" android:padding="10dp" android:textColor="#FFFFFF" android:textSize="12sp" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_trigger_cloud_apk" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="14dp" android:backgroundTint="#7C3AED" android:text="🚀 Start Cloud APK Build" android:textColor="#FFFFFF" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- SECTION 4: TERMINAL & BUILD OUTPUT -->
+    <LinearLayout android:id="@+id/sec_output" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="#0B0C16" android:orientation="vertical" android:padding="12dp" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="≡ GitHub Actions Cloud Terminal" android:textColor="#38BDF8" android:textSize="12sp" android:textStyle="bold" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_refresh_ci" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="32dp" android:text="↻ Refresh" android:textSize="11sp" />
+        </LinearLayout>
+        <ScrollView android:id="@+id/scroll_ide_term" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="6dp">
+            <TextView android:id="@+id/tv_ide_term_out" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:textColor="#10B981" android:textSize="11sp" />
+        </ScrollView>
+    </LinearLayout>
+</LinearLayout>
