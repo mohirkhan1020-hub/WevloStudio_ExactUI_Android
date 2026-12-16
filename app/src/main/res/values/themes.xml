@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.WevloStudio" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/wevlo_purple</item>
+        <item name="colorSecondary">@color/wevlo_indigo</item>
+        <item name="android:windowBackground">@color/wevlo_bg</item>
+    </style>
+</resources>
