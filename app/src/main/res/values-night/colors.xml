@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wevlo_bg">#090912</color>
+    <color name="wevlo_surface">#121122</color>
+    <color name="wevlo_surface_soft">#19172E</color>
+    <color name="wevlo_text_main">#F1F5F9</color>
+    <color name="wevlo_text_muted">#94A3B8</color>
+    <color name="wevlo_border">#262342</color>
+    <color name="wevlo_hero_start">#1F193D</color>
+    <color name="wevlo_hero_end">#191B3A</color>
+    <color name="wevlo_purple">#8B5CF6</color>
+    <color name="wevlo_indigo">#6366F1</color>
+    <color name="wevlo_emerald">#10B981</color>
+    <color name="wevlo_rose">#E11D48</color>
+</resources>
