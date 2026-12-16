@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Studio Settings &amp; Security" android:textColor="@color/wevlo_text_main" android:textSize="18sp" android:textStyle="bold" />
+        <EditText android:id="@+id/et_set_gh_token" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="GitHub Personal Access Token (repo, workflow)" android:inputType="textPassword" />
+        <EditText android:id="@+id/et_set_gh_user" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="GitHub Username (e.g. mohirkhan1020-hub)" />
+        <EditText android:id="@+id/et_set_gh_repo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Target Repository Name" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_set_save" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:backgroundTint="@color/wevlo_purple" android:text="Save Settings" />
+    </LinearLayout>
+</ScrollView>
